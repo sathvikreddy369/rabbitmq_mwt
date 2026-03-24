@@ -1,0 +1,180 @@
+### Maven ###
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+.idea/
+*.iws
+*.iml
+*.ipr
+*.idea
+.idea_modules/
+out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+*.code-workspace
+launch.json
+settings.json
+
+### Eclipse ###
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+### Sublime Text ###
+*.sublime-project
+*.sublime-workspace
+
+### Vim ###
+*.swp
+*.swo
+*~
+.vim/
+
+### macOS ###
+.DS_Store
+.AppleDouble
+.LSOverride
+*.pem
+.env.local
+.com.apple.timemachine.supported
+
+### Windows ###
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+### Linux ###
+.directory
+
+### Application Logs ###
+logs/
+*.log
+*.log.*
+logs/*
+application-local.properties
+application-dev.properties
+application-prod.properties
+
+### Database ###
+*.db
+*.sqlite
+*.sqlite3
+
+### Environment Variables ###
+.env
+.env.local
+.env.*.local
+.env.example
+.env.production
+
+### Build Artifacts ###
+bin/
+dist/
+*.o
+*.so
+*.dylib
+
+### Node (if used for frontend) ###
+node_modules/
+npm-debug.log
+yarn-error.log
+
+### Docker ###
+docker-compose.override.yml
+.dockerignore
+
+### RabbitMQ ###
+rabbitmq_data/
+.rabbitmq/
+
+### Temporary Files ###
+*.tmp
+*.bak
+*.backup
+*~
+
+### Gradle ###
+.gradle/
+gradle/
+build/
+
+### Package Managers ###
+package-lock.json
+yarn.lock
+
+### SonarQube ###
+.sonarqube/
+.scannerwork/
+
+### Miscellaneous ###
+CHANGELOG.md.bak
+*.orig
+.cache/
+.history/
+.jest/
+
+### IDE Run Configurations ###
+.run/
+
+### Application ###
+HELP.md
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### OS Generated Files ###
+.com.apple.timemachine.supported
+.Trash/
+.TemporaryItems/
+.VolumeIcon.icns
+
+### IntelliJ Specific ###
+.idea/shelf/
+.idea/workspace.xml
+.idea/misc.xml
+.idea/modules.xml
+.idea/vcs.xml
+.idea/inspectionProfiles/
+
+### Python ###
+*.pyc
+__pycache__/
+
+### Virtual Environments ###
+venv/
+env/
+ENV/
+

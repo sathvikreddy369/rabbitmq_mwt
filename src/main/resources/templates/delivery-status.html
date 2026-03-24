@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery - Delivery Partner Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #f5576c !important;
+        }
+        
+        .container-main {
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .section h2 {
+            color: #f5576c;
+            margin-bottom: 25px;
+            font-weight: bold;
+            border-bottom: 3px solid #f5576c;
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #f5576c;
+            box-shadow: 0 0 0 0.2rem rgba(245, 87, 108, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .status-assigned {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .status-in-transit {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .status-completed {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+        
+        .delivery-item {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #f5576c;
+            border-radius: 5px;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .delivery-item h4 {
+            color: #f5576c;
+            margin-bottom: 12px;
+        }
+        
+        .delivery-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+        
+        .delivery-detail strong {
+            color: #333;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+        
+        .btn-info {
+            background: #17a2b8;
+        }
+        
+        .btn-info:hover {
+            background: #138496;
+        }
+        
+        .status-timeline {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            position: relative;
+        }
+        
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+            font-size: 0.85rem;
+        }
+        
+        .timeline-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #ddd;
+            margin: 0 auto 8px;
+        }
+        
+        .timeline-dot.active {
+            background: #f5576c;
+            border-color: #f5576c;
+        }
+        
+        @media (max-width: 768px) {
+            .container-main {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .delivery-detail {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-light navbar-custom">
+        <div class="container-fluid">
+            <span class="navbar-brand">🚚 Delivery Partner Dashboard</span>
+            <span id="serverTime" style="color: #f5576c; font-weight: 500;"></span>
+        </div>
+    </nav>
+
+    <div class="container-main">
+        <!-- Delivery Status Update Form -->
+        <div class="section">
+            <h2>📍 Update Delivery Status</h2>
+            
+            <form id="deliveryForm">
+                <div class="form-group">
+                    <label class="form-label">Delivery Partner Name *</label>
+                    <input type="text" class="form-control" id="partnerName" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Order ID *</label>
+                    <input type="text" class="form-control" id="orderId" placeholder="ORD_..." required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Status *</label>
+                    <select class="form-select" id="status" required>
+                        <option value="">Select Status</option>
+                        <option value="ASSIGNED">🎯 Assigned</option>
+                        <option value="IN_TRANSIT">🚗 In Transit</option>
+                        <option value="COMPLETED">✅ Completed</option>
+                        <option value="CANCELLED">❌ Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Current Location *</label>
+                    <input type="text" class="form-control" id="location" placeholder="e.g., Downtown area" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Estimated Arrival Time</label>
+                    <input type="text" class="form-control" id="eta" placeholder="e.g., 5 mins">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Customer ID</label>
+                    <input type="text" class="form-control" id="customerId" placeholder="Auto-generated if empty">
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Update Status</button>
+            </form>
+        </div>
+
+        <!-- Delivery Assignments Receiver -->
+        <div class="section">
+            <h2>📦 Active Deliveries</h2>
+            
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <button class="btn btn-info btn-small" onclick="loadDeliveries()">🔄 Refresh</button>
+            </div>
+
+            <div id="deliveriesList" style="max-height: 600px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_BASE_URL = 'http://localhost:8080/api';
+        let deliveries = [];
+
+        // Update server time
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('serverTime').textContent = now.toLocaleTimeString();
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Form submission
+        document.getElementById('deliveryForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const deliveryStatus = {
+                delivery_id: 'DEL_' + Date.now(),
+                delivery_partner_id: 'PARTNER_' + Date.now(),
+                delivery_partner_name: document.getElementById('partnerName').value,
+                order_id: document.getElementById('orderId').value,
+                status: document.getElementById('status').value,
+                current_location: document.getElementById('location').value,
+                estimated_arrival: document.getElementById('eta').value,
+                customer_id: document.getElementById('customerId').value || 'CUST_' + Date.now()
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/delivery/update-status`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(deliveryStatus)
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert('Delivery status updated!\nDelivery ID: ' + result.delivery_id);
+                    document.getElementById('deliveryForm').reset();
+                    loadDeliveries();
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (error) {
+                alert('Error updating status: ' + error.message);
+            }
+        });
+
+        // Load deliveries
+        async function loadDeliveries() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/messages/delivery.assigned`);
+                const result = await response.json();
+                
+                const deliveriesList = document.getElementById('deliveriesList');
+                if (result.messages.length === 0) {
+                    deliveriesList.innerHTML = '<div class="empty-state"><p>No active deliveries</p></div>';
+                    return;
+                }
+
+                deliveriesList.innerHTML = result.messages.map(msg => {
+                    const data = msg.data;
+                    const statusClass = `status-${data.status.toLowerCase()}`;
+                    const timestamp = new Date(msg.timestamp).toLocaleString();
+                    
+                    return `
+                        <div class="delivery-item">
+                            <h4>Delivery #${data.delivery_id.slice(-6)}</h4>
+                            <div class="delivery-detail">
+                                <div><strong>Order ID:</strong> ${data.order_id}</div>
+                                <div><strong>Partner:</strong> ${data.delivery_partner_name}</div>
+                                <div><strong>Location:</strong> ${data.current_location}</div>
+                                <div><strong>ETA:</strong> ${data.estimated_arrival || 'N/A'}</div>
+                            </div>
+                            <div>
+                                <span class="status-badge ${statusClass}">${data.status}</span>
+                                <div style="font-size: 0.85rem; color: #999; margin-top: 5px;">📤 ${timestamp}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('Error loading deliveries:', error);
+            }
+        }
+
+        // Load delivery updates (in-transit and completed)
+        async function loadDeliveryUpdates() {
+            try {
+                let messages = [];
+                
+                // Get in-transit updates
+                const inTransitRes = await fetch(`${API_BASE_URL}/messages/delivery.in_transit`);
+                const inTransitData = await inTransitRes.json();
+                messages = messages.concat(inTransitData.messages || []);
+                
+                // Get completed updates
+                const completedRes = await fetch(`${API_BASE_URL}/messages/delivery.completed`);
+                const completedData = await completedRes.json();
+                messages = messages.concat(completedData.messages || []);
+                
+                return messages;
+            } catch (error) {
+                console.error('Error loading delivery updates:', error);
+                return [];
+            }
+        }
+
+        // Auto-refresh every 2 seconds
+        setInterval(loadDeliveries, 2000);
+        
+        // Initial load
+        loadDeliveries();
+    </script>
+</body>
+</html>
